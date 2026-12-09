@@ -1,55 +1,63 @@
-﻿var exercises = new List<Exercise>();
+﻿var workout = new Workout();
 
 while (true)
 {
-    Console.WriteLine("navn på øvelse(eller slutt);");
-    string name = Console.ReadLine();
+    Console.WriteLine();
+    Console.WriteLine("1 - Legg til øvelse");
+    Console.WriteLine("2 - Vis økt");
+    Console.WriteLine("3 - Slett øvelse");
+    Console.WriteLine("4 - Avslutt");
 
-    if (name == "slutt")
+    string valg = Console.ReadLine();
+
+    if (valg == "1")
+    {
+        Console.WriteLine("Navn på øvelse:");
+        string name = Console.ReadLine();
+
+        Console.WriteLine("Antall sett:");
+        int sets = int.Parse(Console.ReadLine());
+
+        Console.WriteLine("Antall reps:");
+        int reps = int.Parse(Console.ReadLine());
+
+        Console.WriteLine("Vekt i kg:");
+        double weight = double.Parse(Console.ReadLine());
+
+        try
+        {
+            workout.Add(name, sets, reps, weight);
+        }
+        catch (ArgumentException feil)
+        {
+            Console.WriteLine("Kunne ikke legge til: " + feil.Message);
+        }
+    }
+    else if (valg == "2")
+    {
+        workout.Show();
+    }
+    else if (valg == "3")
+    {
+        workout.Show();
+
+        Console.WriteLine("Nummer på øvelsen du vil slette:");
+        int nummer = int.Parse(Console.ReadLine());
+
+        if (workout.Remove(nummer))
+        {
+            Console.WriteLine("Slettet. Øvelser igjen: " + workout.Count);
+        }
+        else
+        {
+            Console.WriteLine("Det finnes ingen øvelse med det nummeret.");
+        }
+    }
+    else if (valg == "4")
     {
         break;
     }
-
-    Console.WriteLine("Antall sett:");
-    int sets = int .Parse(Console.ReadLine());
-
-    Console.WriteLine("Antall reps:");
-    int reps = int .Parse(Console.ReadLine());
-
-    Console.WriteLine("vekt i kg");
-    double weight = int .Parse(Console.ReadLine());
-
-    var exercise = new Exercise();
-    exercise.Name = name;
-    exercise.Sets = sets;
-    exercise.Reps = reps;
-    exercise.Weight = weight;
-
-    exercises.Add(exercise);
-
-    Console.WriteLine();
 }
-
-Console.WriteLine("treningsøkt:");
-
-foreach (var exercise in exercises)
-{
-    Console.WriteLine(exercise.Name + ": " + exercise.Sets + "x" + exercise.Reps + " " + exercise.Weight + " kg");
-}
-
-Console.WriteLine("Hvilken øvelse vil du slette?");
-
-for (int i = 0; i < exercises.Count; i++)
-{
-    Console.WriteLine((i + 1) + ". " + exercises[i].Name);
-}
-
-int nummer = int.Parse(Console.ReadLine());
-
-exercises.RemoveAt(nummer - 1);
-
-
-Console.WriteLine("slettet. øvelser igjen: " + exercises.Count);
 
 
 
