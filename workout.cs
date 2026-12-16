@@ -60,8 +60,7 @@
 
         Console.WriteLine("  Totalt denne økta: " + øktTotal + " kg");
 
-        Console.WriteLine();
-        Console.WriteLine("Totalt løftet: " + TotalWeight() + " kg");
+        
     }
 
 
