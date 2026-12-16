@@ -1,4 +1,5 @@
 ﻿var workout = new Workout();
+workout.Load();
 
 while (true)
 {
@@ -6,7 +7,8 @@ while (true)
     Console.WriteLine("1 - Legg til øvelse");
     Console.WriteLine("2 - Vis økt");
     Console.WriteLine("3 - Slett øvelse");
-    Console.WriteLine("4 - Avslutt");
+    Console.WriteLine("4 - Endre øvelse");
+    Console.WriteLine("5 - Avslutt");
 
     string valg = Console.ReadLine();
 
@@ -15,18 +17,16 @@ while (true)
         Console.WriteLine("Navn på øvelse:");
         string name = Console.ReadLine();
 
-        Console.WriteLine("Antall sett:");
-        int sets = int.Parse(Console.ReadLine());
+        int sets = LesTall("Antall sett:");
 
-        Console.WriteLine("Antall reps:");
-        int reps = int.Parse(Console.ReadLine());
+        int reps = LesTall("Antall reps:");
 
-        Console.WriteLine("Vekt i kg:");
-        double weight = double.Parse(Console.ReadLine());
+        double weight = LesDesimaltall("Vekt:");
 
         try
         {
             workout.Add(name, sets, reps, weight);
+            Console.WriteLine("Øvelse lagt til.");
         }
         catch (ArgumentException feil)
         {
@@ -41,26 +41,88 @@ while (true)
     {
         workout.Show();
 
-        Console.WriteLine("Nummer på øvelsen du vil slette:");
-        int nummer = int.Parse(Console.ReadLine());
+        int nummer = LesTall("Hvilket nummer vil du slette?");
 
         if (workout.Remove(nummer))
         {
-            Console.WriteLine("Slettet. Øvelser igjen: " + workout.Count);
+            Console.WriteLine("Øvelsen er slettet.");
         }
         else
         {
-            Console.WriteLine("Det finnes ingen øvelse med det nummeret.");
+            Console.WriteLine("Fant ingen øvelse med det nummeret.");
         }
     }
     else if (valg == "4")
     {
+        workout.Show();
+
+        int endreNummer = LesTall("Hvilket nummer vil du endre?");
+
+        Console.WriteLine("Nytt navn:");
+        string nyttNavn = Console.ReadLine();
+
+        int nyeSett = LesTall("Antall sett:");
+        int nyeReps = LesTall("Antall reps:");
+        double nyVekt = LesDesimaltall("Vekt:");
+
+        try
+        {
+            if (workout.Edit(endreNummer, nyttNavn, nyeSett, nyeReps, nyVekt))
+            {
+                Console.WriteLine("Øvelsen er endret.");
+            }
+            else
+            {
+                Console.WriteLine("Fant ingen øvelse med det nummeret.");
+            }
+        }
+        catch (ArgumentException feil)
+        {
+            Console.WriteLine("Kunne ikke endre: " + feil.Message);
+        }
+    }
+    else if (valg == "5")
+    {
         break;
+    }
+    else
+    {
+        Console.WriteLine("Ugyldig valg.");
+    }
+
+    workout.Save();
+}
+
+int LesTall(string spørsmål)
+{
+    while (true)
+    {
+        Console.WriteLine(spørsmål);
+
+        int tall;
+
+        if (int.TryParse(Console.ReadLine(), out tall))
+        {
+            return tall;
+        }
+
+        Console.WriteLine("Du må skrive et tall.");
     }
 }
 
+double LesDesimaltall(string spørsmål)
+{
+    while (true)
+    {
+        Console.WriteLine(spørsmål);
 
+        double tall;
 
+        if (double.TryParse(Console.ReadLine(), out tall))
+        {
+            return tall;
+        }
 
-
-
+        Console.WriteLine("Du må skrive et tall.");
+    }
+}
